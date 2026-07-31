@@ -1,0 +1,13 @@
+import { TypeOrmModuleOptions } from '@nestjs/typeorm';
+
+export const getConfigDB = (): TypeOrmModuleOptions => ({
+  type: (process.env.DATABASE_TYPE as 'mysql') || 'mysql',
+  host: process.env.DATABASE_HOST || 'localhost',
+  port: parseInt(process.env.DATABASE_PORT || '3306', 10),
+  username: process.env.DATABASE_USER || 'root',
+  password: process.env.DATABASE_PASSWORD || '',
+  database: process.env.DATABASE_NAME || 'recuperatorio_db',
+  entities: [__dirname + '/../**/*.entity{.ts,.js}'],
+  autoLoadEntities: true,
+  synchronize: true,
+});
